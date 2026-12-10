@@ -16,10 +16,10 @@ namespace NestedFormula
 
         private static double HalfPiEvaluateMultiply(int depth, double r = 1.0)
         {
-            double x = r + depth / ((2 * depth + 1));
-            for (int k = depth-1; k >= 1; k--)
+            var x = r + depth / ((2 * depth + 1.0));
+            for (int k = depth - 1; k >= 1; k--)
             {
-                x = r +  k /((2 * k + 1.0)) * x;
+                x = r + k / ((2 * k + 1.0)) * x;
             }
             return x;
         }
@@ -28,8 +28,9 @@ namespace NestedFormula
         private static void Main(string[] args)
         {
             var x = Math.Pow(Math.PI, Math.E);
-            var y = 2.0*HalfPiEvaluateMultiply(100, Math.Pow(Math.PI,Math.E-1));
-
+            var y = 2.0 * HalfPiEvaluateMultiply(100, Math.Pow(Math.PI, Math.E - 1));
+            Console.WriteLine($"π^e = {x:R}");
+            Console.WriteLine($"2 * (r + 1/3*(r + 2/5*(1 + 3/7*(r + ...)))) = {y:R}");
             if (args.Length == 0)
             {
                 Console.WriteLine("用法示例：NestedFormula.exe 30   （不传参数默认 N=100）");
