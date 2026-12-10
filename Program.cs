@@ -27,14 +27,15 @@ namespace NestedFormula
 
         private static void Main(string[] args)
         {
-            var x = Math.Pow(Math.PI, Math.E);
-            var y = 2.0 * HalfPiEvaluateMultiply(100, Math.Pow(Math.PI, Math.E - 1));
-            Console.WriteLine($"π^e = {x:R}");
-            Console.WriteLine($"2 * (r + 1/3*(r + 2/5*(1 + 3/7*(r + ...)))) = {y:R}");
             if (args.Length == 0)
             {
                 Console.WriteLine("用法示例：NestedFormula.exe 30   （不传参数默认 N=100）");
             }
+            var x = Math.Pow(Math.PI, Math.E);
+            var y = 2.0 * HalfPiEvaluateMultiply(100, Math.Pow(Math.PI, Math.E - 1));
+            Console.WriteLine($"π^e = {x:R}");
+            Console.WriteLine($"2 * (r + 1/3*(r + 2/5*(1 + 3/7*(r + ...)))) = {y:R}");
+
             var depth = 100;
             if (args.Length > 0 && int.TryParse(args[0], out var parsed))
             {
